@@ -20,7 +20,7 @@ main:
 	STR  R2, [R3]
 
 	LDR  R3, =GPIOB_ODR
-	LDR  R2, =0xFF			//PB Pullup
+	LDR  R2, =0x00FF		//PB Pullup
 	STR  R2, [R3]
 
 
