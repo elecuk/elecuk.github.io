@@ -11,7 +11,7 @@ int main(void)
 
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-  /*Configure GPIO pin : PB8 */
+  /*Configure GPIO pin : PB11 */
     GPIO_InitStruct.Pin = GPIO_PIN_11;
     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
     GPIO_InitStruct.Pull = GPIO_PULLUP;
