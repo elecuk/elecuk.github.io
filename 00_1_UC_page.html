@@ -32,7 +32,7 @@ document.getElementById("displayDateTime").innerHTML+= ' Date : '+ daylist[day] 
 
 
 document.getElementById("welcome").innerHTML+=
-	'اطلاعیه ها و فعالیت های درس اصول میکروکنترلر'
+	'   اطلاعیه ها و فعالیت های درس اصول میکروکنترلرها   ' 
 		+'<br>'
 <!-- 	+'ترم بهار ' -->
  	+'ترم پاییز ' 
@@ -604,6 +604,45 @@ document.getElementById("mycontent").innerHTML +=
 	}
 
 
+Start=Term_start + 999999;
+End  =Term_end_ext;
+	if ( now >= Start && now < End ) {document.getElementById("mycontent").innerHTML +=
+	"<p style='background-color:powderblue;'> ** &#x2190   فایل main برنامه های کلاس </p>"
+
++"<table dir='rtl'>"
+
++"<tr>"
++"<td><li> برنامه اول: خواندن و نوشتن پورت </li></td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_ASM.txt' target='_blank' style='color:blue;'>ASM Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_C.txt' target='_blank' style='color:red;'>C Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_HAL.txt' target='_blank' style='color:green;'>HAL Code</a> </td>"
++"</tr>"
+
++"<tr>"
++"<td><li> برنامه چهارم:  Blink یک ثانیه با وقفه تایمر </li></td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_ASM.txt' target='_blank' style='color:blue;'>ASM Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_C.txt' target='_blank' style='color:red;'>C Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_HAL.txt' target='_blank' style='color:green;'>HAL Code</a> </td>"
++"</tr>"
+
++"<tr>"
++"<td><li> برنامه ششم: Start Stop وقفه خارجی </li></td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_ASM.txt' target='_blank' style='color:blue;'>ASM Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_C.txt' target='_blank' style='color:red;'>C Code</a> </td>"
++"<td> &nbsp  &nbsp  &nbsp </td>"
++"<td> <a href='UC/main_P1_port_HAL.txt' target='_blank' style='color:green;'>HAL Code</a> </td>"
++"</tr>"
+
++"</table>"
+	+ '</p> <hr>';}
 
 
 Start=Term_start+0;
