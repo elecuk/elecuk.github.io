@@ -366,42 +366,50 @@ document.getElementById("mycontent").innerHTML+=
 	+ '<hr>';
 }
 
-
-
+Start=Term_start+0;
+End  =Term_end;
+	if ( now >= Start && now < End ) 
+	{
+	document.getElementById("mycontent").innerHTML+=
+	"<p style='background-color:pink;'> ** &#x2190   : </p>"
+	+'&#128072'
+	+ 'در صورتی که برگزاری کلاس مجازی در سامانه ایلرن امکان پذیر نباشد، در صفحه درس در ایلرن اطلاع داده می شود '
+	+"<br>"
+	+ 'لطفا در ایلرن در بخش صفحه درس کمی صبر کنید تا پیام بالای صفحه نمایش داده شود  '
+	+ '<hr>';
+	}
 
  
-Start=Term_start+9999;
+Start=Term_start+1;
 End  =Term_end;
 	if ( now >= Start && now < End ) 
 	{
 
-Start=Term_start+6;
+Start=Term_start+99999;
 End  =Term_end;
 	if ( now >= Start && now < End ) 
 	{
 	document.getElementById("mycontent").innerHTML +=
-	"<p style='background-color:powderblue;'> 11 &#x2190  </p>"
-	+"<a href='Orcad1-E12/index.html' style='text-decoration: none';> آشنایی با شبیه سازی تقویت کننده ترانزیستوری در نرم افزار ORCAD-PSPICE </a>";
+	"<p style='background-color:powderblue;'> 7 &#x2190  </p>"
+	+"<a href='E1/Orcad1-E1/index.html' style='text-decoration: none';> آشنایی با شبیه سازی تقویت کننده ترانزیستوری در نرم افزار ORCAD-PSPICE </a>";
 						}
 	else if ( now >= End )  {document.getElementById("mycontent").innerHTML +=
 	'10 &#x2190  '
 	+'آشنایی با شبیه سازی نرم افزاری'
 		+'-(پایان مهلت)';}
-	if ( now >= Start) {document.getElementById("mycontent").innerHTML+=	
-	"<br><p style='color:#A40404; font-size=1px;'>"
-	+'&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp'
-	+'تاریخ پیام:'
-		+'&nbsp 1405/03/26'
-	+ '</p> <hr>';
-}
-}
+//	if ( now >= Start) {document.getElementById("mycontent").innerHTML+=	
+//	"<br><p style='color:#A40404; font-size=1px;'>"
+//	+'&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp'
+//	+'تاریخ پیام:'
+//		+'&nbsp 1405/03/26' }
+	+ '</p> <hr>';}
 
 
 
-Start=Term_start+9999;
+Start=Term_start+1;
 End  =Term_end;
 	if ( now >= Start && now < End ) {document.getElementById("mycontent").innerHTML +=
-	"<p style='background-color:powderblue;'> 10 &#x2190  </p>"
+	"<p style='background-color:powderblue;'> 6 &#x2190  </p>"
 		+"<a href='E1/TestBJT.mp4' style='text-decoration: none' target='_blank'> تشخیص پایه های ترانزیستور با مولتی متر </a>"
 		+ '</p> <hr>';}
 

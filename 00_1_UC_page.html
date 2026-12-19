@@ -604,6 +604,20 @@ document.getElementById("mycontent").innerHTML +=
 	}
 
 
+Start=Term_start+0;
+End  =Term_end;
+	if ( now >= Start && now < End ) 
+	{
+	document.getElementById("mycontent").innerHTML+=
+	"<p style='background-color:pink;'> ** &#x2190   : </p>"
+	+'&#128072'
+	+ 'در صورتی که برگزاری کلاس مجازی در سامانه ایلرن امکان پذیر نباشد، در صفحه درس در ایلرن اطلاع داده می شود '
+	+"<br>"
+	+ 'لطفا در ایلرن در بخش صفحه درس کمی صبر کنید تا پیام بالای صفحه نمایش داده شود  '
+	+ '<hr>';
+	}
+
+
 Start=Term_start + 999999;
 End  =Term_end_ext;
 	if ( now >= Start && now < End ) {document.getElementById("mycontent").innerHTML +=
