@@ -5,7 +5,7 @@ static const uint8_t Table_7_segment[10];
 
 int main(void)
 {
-//======== External Crystal 8MHz ========================
+//====== High Speed External (HSE) Crystal 8MHz =========
 	RCC->CR |= RCC_CR_HSEON;
 	while (!(RCC->CR & RCC_CR_HSERDY)); //wait until HSE is ready
 
