@@ -25,7 +25,7 @@ main:
 
 	LDR  R3, =GPIOA_ODR
 	LDR  R2, [R3]
-	ORR  R2, #(Pin11|Pin10|Pin9|Pin8) //ALL =off
+	ORR  R2, #(Pin11|Pin10|Pin9|Pin8)  //All segments off
 	STR  R2, [R3]
 
 	LDR  R3, =GPIOB_CRH

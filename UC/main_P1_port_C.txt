@@ -2,7 +2,6 @@
 
 int main(void)
 {
-
 	RCC->APB2ENR = 0b11000;
 	GPIOB->CRL   = 0x88888888;
 	GPIOB->ODR   = 0x00FF;
