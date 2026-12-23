@@ -30,11 +30,11 @@ int main(void)
 
 	while (1)
 	{
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[Yekan])    & ~(GPIO_ODR_ODR11);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[Yekan])    & ~(GPIO_ODR_ODR11);
 		GPIOA->ODR|= GPIO_ODR_ODR7;
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[Dahgan])   & ~(GPIO_ODR_ODR10);
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[Sadgan])   & ~(GPIO_ODR_ODR9);
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[Hezargan]) & ~(GPIO_ODR_ODR8);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[Dahgan])   & ~(GPIO_ODR_ODR10);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[Sadgan])   & ~(GPIO_ODR_ODR9);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[Hezargan]) & ~(GPIO_ODR_ODR8);
 	 }
 }
 

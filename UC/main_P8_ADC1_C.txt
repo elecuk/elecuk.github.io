@@ -21,7 +21,7 @@ int main(void)
 	RCC->APB2ENR |=  RCC_APB2ENR_IOPAEN;  //Enable clock for GPIOA
 	GPIOA->CRL    =  0x11111111;    //Configure PA0-PA7 as output
 	GPIOA->CRH   |=  0x00001111;    //Configure PA8-PA11 as output
-	GPIOA->ODR   |=  0xF000; 	//All segments off
+	GPIOA->ODR   |=  0x0F00; 	//All segments off
 
 	RCC->APB2ENR |=  RCC_APB2ENR_IOPCEN;		//Enable PortC
 	GPIOC->CRH   &= ~(0xF << GPIO_CRH_MODE13_Pos);	//Clear Mode PC13
@@ -58,10 +58,10 @@ int main(void)
 
 	while(1)
 	{
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[digit[0]]) & ~(GPIO_ODR_ODR11);
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[digit[1]]) & ~(GPIO_ODR_ODR10);
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[digit[2]]) & ~(GPIO_ODR_ODR9);
-		GPIOA->ODR = (((GPIOA->ODR | 0xF00 ) & ~0xFF) | Table_7_segment[digit[3]]) & ~(GPIO_ODR_ODR8);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[digit[0]]) & ~(GPIO_ODR_ODR11);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[digit[1]]) & ~(GPIO_ODR_ODR10);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[digit[2]]) & ~(GPIO_ODR_ODR9);
+		GPIOA->ODR = (((GPIOA->ODR | 0x0F00 ) & ~0xFF) | Table_7_segment[digit[3]]) & ~(GPIO_ODR_ODR8);
 		if ( ( GPIOB->IDR & GPIO_IDR_IDR1) ) GPIOA->ODR|= GPIO_ODR_ODR7;
 	}
 }
