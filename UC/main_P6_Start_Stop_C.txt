@@ -27,12 +27,12 @@ int main(void)
 
 void EXTI0_IRQHandler(void)
 {
-	EXTI->PR   |= EXTI_PR_PR0;  //Clear Flag INT0 (w1)
+	EXTI->PR    = EXTI_PR_PR0;  //Clear Flag INT0 (w1)
 	GPIOC->ODR &= ~GPIO_ODR_ODR13;    //LED ON
 }
 
 void EXTI1_IRQHandler(void)
 {
-	EXTI->PR   |= EXTI_PR_PR1;  //Clear Flag INT1 (w1)
+	EXTI->PR    = EXTI_PR_PR1;  //Clear Flag INT1 (w1)
 	GPIOC->ODR |= GPIO_ODR_ODR13;  //LED OFF
 }

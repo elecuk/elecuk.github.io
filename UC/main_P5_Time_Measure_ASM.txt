@@ -83,8 +83,7 @@ TIM2_IRQHandler:
 PUSH {LR}
 
 	LDR  R3, =TIM2_SR
-	LDR  R2, [R3]
-	BIC  R2, #TIM_SR_UIF	//Clear Update Flag
+	MOV  R2, #~TIM_SR_UIF	//Clear Update Flag
 	STR  R2, [R3]
 
 	ADD  R11, #1

@@ -40,7 +40,7 @@ int main(void)
 
 void TIM2_IRQHandler()
 {
- 	TIM2 ->SR  &= ~TIM_SR_UIF;      //Clear Flag
+ 	TIM2 ->SR   = ~TIM_SR_UIF;      //Clear Flag
  	counter++;
 
     	volatile uint32_t number = counter;

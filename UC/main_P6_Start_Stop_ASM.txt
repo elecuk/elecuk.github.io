@@ -63,8 +63,7 @@ EXTI0_IRQHandler:
 PUSH {LR}
 
 	LDR  R3, =EXTI_PR
-	LDR  R2, [R3]
-	ORR  R2, #EXTI_PR_PR0 //Clear Flag
+	MOV  R2, #EXTI_PR_PR0 //Clear Flag
 	STR  R2, [R3]
 
 	LDR  R3, =GPIOC_ODR
@@ -82,8 +81,7 @@ EXTI1_IRQHandler:
 PUSH {LR}
 
 	LDR  R3, =EXTI_PR
-	LDR  R2, [R3]
-	ORR  R2, #EXTI_PR_PR1  //Clear Flag
+	MOV  R2, #EXTI_PR_PR1  //Clear Flag
 	STR  R2, [R3]
 
 	LDR  R3, =GPIOC_ODR
