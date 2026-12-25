@@ -34,7 +34,7 @@ main:
 
 Turn_Off_LED:
 	LDR  R5, =GPIOC_BSRR
-	LDR  R2, =GPIO_BSRR_BS13
+	MOV  R2, #GPIO_BSRR_BS13
 	STR  R2, [R5]
 
 Check:
@@ -45,6 +45,6 @@ Check:
 
 Turn_On_LED:
 	LDR  R5, =GPIOC_BSRR
-	LDR  R2, =GPIO_BSRR_BR13
+	MOV  R2, #GPIO_BSRR_BR13
 	STR  R2, [R5]
 	B    Check

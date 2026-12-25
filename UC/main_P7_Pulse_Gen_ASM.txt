@@ -33,15 +33,15 @@ main:
 	STR  R2, [R3]
 
 	LDR  R3, =TIM2_PSC
-	LDR  R2, =1-1
+	MOV  R2, #(1-1)
 	STR  R2, [R3]
 
 	LDR  R3, =TIM2_ARR
-	LDR  R2, =100-1
+	MOV  R2, #(100-1)
 	STR  R2, [R3]
 
 	LDR  R3, =TIM2_CCR4
-	LDR  R2, =30
+	MOV  R2, #30
 	STR  R2, [R3]
 
 	LDR  R3, =TIM2_CCMR2

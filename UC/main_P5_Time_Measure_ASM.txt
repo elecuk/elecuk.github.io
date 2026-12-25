@@ -33,7 +33,7 @@ Init_PortA_7_segment:
 
 	LDR  R3, =GPIOA_ODR
 	LDR  R2, [R3]
-	ORR  R2, #(Pin11|Pin10|Pin9|Pin8)	//ALL = off
+	ORR  R2, #(Pin11|Pin10|Pin9|Pin8)	//ALL segments off
 	STR  R2, [R3]
 
 Init_Value:
@@ -71,10 +71,10 @@ Start_Timer2:
 	STR  R2, [R3]		//Start timer2
 
 Loop:
-
 	BL   Multiplex_4_Digits
-
 	B    Loop
+
+
 
 .section .text
 .global TIM2_IRQHandler
