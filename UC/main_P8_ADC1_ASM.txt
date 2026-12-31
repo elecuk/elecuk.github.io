@@ -145,8 +145,7 @@ TIM2_IRQHandler:
 PUSH {LR}
 
 	LDR  R3, =TIM2_SR
-	LDR  R2, [R3]
-	BIC  R2, #TIM_SR_CC2IF  //Clear Update Flag
+	MOV  R2, #~TIM_SR_CC2IF  //Clear Update Flag
 	STR  R2, [R3]
 
 	LDR  R3, =GPIOC_ODR
@@ -170,8 +169,7 @@ ADC1_2_IRQHandler:
 PUSH {LR}
 
 	LDR  R3, =ADC1_SR
-	LDR  R2, [R3]
-	BIC  R2, #ADC_SR_EOC  //Clear Update Flag
+	MOV  R2, #~ADC_SR_EOC  //Clear Update Flag
 	STR  R2, [R3]
 
 	LDR  R3, =ADC1_DR

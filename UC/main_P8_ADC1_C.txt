@@ -23,26 +23,26 @@ int main(void)
 	GPIOA->CRH   |=  0x00001111;    //Configure PA8-PA11 as output
 	GPIOA->ODR   |=  0x0F00; 	//All segments off
 
-	RCC->APB2ENR |=  RCC_APB2ENR_IOPCEN;		//Enable PortC
+	RCC->APB2ENR |=  RCC_APB2ENR_IOPCEN;  //Enable clock for GPIOC
 	GPIOC->CRH   &= ~(0xF << GPIO_CRH_MODE13_Pos);	//Clear Mode PC13
 	GPIOC->CRH   |=  (0x1 << GPIO_CRH_MODE13_Pos);	//PC13 output
 
 	RCC->APB2ENR |=  RCC_APB2ENR_IOPBEN;
 	GPIOB->CRL   &= ~(0xF << GPIO_CRL_MODE1_Pos);  // Clear mode PB1
 	GPIOB->CRL   |=  (0x8 << GPIO_CRL_MODE1_Pos);
-	GPIOB->ODR   |=  GPIO_ODR_ODR1;   		//pull up PB1
+	GPIOB->ODR   |=  GPIO_ODR_ODR1;   		//pull up PB1 for select showing voltage or ADC value
 
 	RCC->APB2ENR |=  RCC_APB2ENR_IOPBEN;
-	GPIOB->CRL   &= ~(0b1111 << GPIO_CRL_MODE0_Pos);//Analog input PB0
+	GPIOB->CRL   &= ~(0b1111 << GPIO_CRL_MODE0_Pos);  //Analog input PB0
 
-	RCC->APB2ENR |=  RCC_APB2ENR_ADC1EN;    //Enable clock for ADC1
-	ADC1->CR2    |=  ADC_CR2_ADON;		//ADC1 Power on
+	RCC->APB2ENR |=  RCC_APB2ENR_ADC1EN;        //Enable clock for ADC1
+	ADC1->CR2    |=  ADC_CR2_ADON;	    	    //ADC1 Power on
 	ADC1->SQR3   |=  (8 << ADC_SQR3_SQ1_Pos);   //PB0 input for ADC1
 	ADC1->SMPR2  |=  (0b111 << ADC_SMPR2_SMP8_Pos);
 	ADC1->CR2    |=  ADC_CR2_EXTTRIG;
 	ADC1->CR2    |=  (0b111 << ADC_CR2_EXTSEL_Pos); //ADC_CR2_SWSTART
 
-	ADC1->CR2    |=  ADC_CR2_CAL;    //Start calibratiing ADC1
+	ADC1->CR2    |=  ADC_CR2_CAL;    //Start Calibrating ADC1
 	while (ADC1->CR2 & ADC_CR2_CAL); //Wait for calibration end
 
 	ADC1->CR1    |=  ADC_CR1_EOCIE; //Enable ADC interrupt
@@ -52,9 +52,9 @@ int main(void)
 	TIM2->ARR     =  8000-1 ;
 	TIM2->PSC     =  1000-1;
 	TIM2->CCR2    =  500;
-	TIM2->DIER   |=  TIM_DIER_CC2IE;
+	TIM2->DIER   |=  TIM_DIER_CC2IE;	  // Interrupt every 1 second
 	NVIC_EnableIRQ(TIM2_IRQn);
-	TIM2->CR1    |=  TIM_CR1_CEN;       //Start Timer2 
+	TIM2->CR1    |=  TIM_CR1_CEN;       //Start Timer2
 
 	while(1)
 	{
@@ -68,23 +68,23 @@ int main(void)
 
 void TIM2_IRQHandler(void)
 {
-	TIM2->SR      = ~TIM_SR_CC2IF;		//Clear flag
+	TIM2->SR      = ~TIM_SR_CC2IF;		//Clear TIM2 CC2IF flag
 	GPIOC->ODR   ^=  GPIO_ODR_ODR13;	//Toggle PC13
-	ADC1->CR2    |=  ADC_CR2_SWSTART;
+	ADC1->CR2    |=  ADC_CR2_SWSTART;   //Start new conversion
 }
 
 void ADC1_2_IRQHandler(void)
 {
-	ADC1->SR      = ~ADC_SR_EOC;		//Clear flag
+	ADC1->SR      = ~ADC_SR_EOC;		//Clear ADC flag
 
 	volatile uint16_t ADC_Value =  ADC1->DR;  //Read ADC Data
 	volatile uint32_t voltage   =  (ADC_Value * 3300) / 4096;
 
 	volatile uint32_t number;
 	if ( (GPIOB->IDR & GPIO_IDR_IDR1))
-		number = voltage;
-	else	
-		number = ADC_Value;
+		number = voltage;       //Show voltage with milivolt (0.000 to 3.299)
+	else
+		number = ADC_Value;     //Show ADC 12bit value  (0000 to 4095)
 
 	digit[0] = number % 10;		//Yekan
 	number   = number / 10;
